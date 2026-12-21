@@ -502,7 +502,7 @@ class MainWindow(QMainWindow):
         v.setSpacing(8)
 
         # 1. Active camera, dual picker & sync card
-        cam_box = QGroupBox("GRID & ACTIVE CAMERA")
+        cam_box = QGroupBox("GRID && ACTIVE CAMERA")
         cv = QVBoxLayout(cam_box)
         cv.setSpacing(6)
         self.active_cam_label = QLabel("CAM 1 · No-Ball Line")
@@ -676,7 +676,7 @@ class MainWindow(QMainWindow):
         v.addWidget(line_box)
 
         # 4. Export & Shortcuts card
-        exp_box = QGroupBox("EXPORT & SHORTCUTS")
+        exp_box = QGroupBox("EXPORT && SHORTCUTS")
         ev = QVBoxLayout(exp_box)
         ev.setSpacing(6)
 

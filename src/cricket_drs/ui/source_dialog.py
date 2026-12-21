@@ -294,7 +294,7 @@ class SourceDialog(QDialog):
             layout.addWidget(row)
 
         # Shared stream & buffer settings
-        shared_box = QGroupBox("Shared Camera & Rolling Buffer Settings")
+        shared_box = QGroupBox("Shared Camera && Rolling Buffer Settings")
         sh = QHBoxLayout(shared_box)
         sh.setSpacing(8)
 

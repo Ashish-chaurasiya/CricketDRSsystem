@@ -628,13 +628,15 @@ class VideoCanvas(QWidget):
         is_no_ball = "NO" in text.upper()
         bg = QColor(185, 28, 28, 232) if is_no_ball else QColor(21, 128, 61, 232)
         border = QColor("#fca5a5") if is_no_ball else QColor("#86efac")
-        banner_w = min(460.0, self.width() * 0.65)
-        banner_h = 54.0
-        rect = QRectF((self.width() - banner_w) * 0.5, 14.0, banner_w, banner_h)
+        compact = self.width() < 640 or self.height() < 380
+        banner_w = min(440.0 if not compact else 280.0, self.width() * 0.58)
+        banner_h = 50.0 if not compact else 36.0
+        top_y = 14.0 if not compact else 38.0
+        rect = QRectF((self.width() - banner_w) * 0.5, top_y, banner_w, banner_h)
         painter.setPen(QPen(border, 2))
         painter.setBrush(bg)
-        painter.drawRoundedRect(rect, 10, 10)
-        font = QFont("Segoe UI", 22, QFont.Weight.Black)
+        painter.drawRoundedRect(rect, 9, 9)
+        font = QFont("Segoe UI", 20 if not compact else 14, QFont.Weight.Black)
         painter.setFont(font)
         painter.setPen(QColor("#ffffff"))
         painter.drawText(rect, Qt.AlignmentFlag.AlignCenter, text.upper())
